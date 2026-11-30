@@ -1,0 +1,6 @@
+{
+  "name": "ARCHIVE — Origin of Ideas | Pameran Arsitektur UNSOED",
+  "description": "Website resmi pameran arsitektur ARCHIVE: Origin of Ideas (7–9 Desember) oleh Program Studi Arsitektur Fakultas Teknik Universitas Jenderal Soedirman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #082052;
+  --color-navy-elevated: #0d2b68;
+  --color-ivory: #f8f0e5;
+  --color-ivory-elevated: #efe5d6;
+  --color-archival-ice: #a7c1de;
+}
+
+@layer base {
+  :root {
+    --bg-navy: #082052;
+    --bg-ivory: #f8f0e5;
+    color-scheme: light dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #082052;
+    color: #f8f0e5;
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Latar grid arsitektural tipis untuk panel Deep Navy & Warm Ivory */
+.arch-grid-navy {
+  background-image:
+    linear-gradient(to right, rgba(248, 240, 229, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 240, 229, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.arch-grid-ivory {
+  background-image:
+    linear-gradient(to right, rgba(8, 32, 82, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 32, 82, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ============================================================================
+   STYLING PANEL GAMBAR IKLAN & LOGO SPONSOR (.WEBP)
+   Letakkan file .webp di folder public/assets/sponsors/ atau sesuaikan path
+   pada src/data/archiveContent.ts
+   ============================================================================ */
+.sponsor-ad-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sponsor-ad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sponsor-ad-panel {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(248, 240, 229, 0.22);
+  background-color: #0d2b68;
+}
+
+.sponsor-ad-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sponsor-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sponsor-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sponsor-logo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sponsor-logo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 7.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background-color: #f8f0e5;
+  color: #082052;
+  border: 1px solid rgba(8, 32, 82, 0.14);
+}
+
+.sponsor-logo-img {
+  max-height: 3.5rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
